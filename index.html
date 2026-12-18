@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Tamatam Surendra Babu, AI/ML Engineer focused on Machine Learning, Generative AI, LLMs and RAG.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Tamatam Surendra Babu | AI/ML Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="content.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Go to home"><span class="brand-mark">SB</span><span data-profile="shortName">Surendra Babu</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
+      <a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact" class="nav-contact">Contact ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span> AI / ML ENGINEER · BENGALURU, INDIA</div>
+        <h1>Building useful things with <span class="gradient-text">AI &amp; machine learning.</span></h1>
+        <p class="hero-intro" data-profile="tagline"></p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Explore my work <span>↗</span></a>
+          <a class="button button-ghost" id="resumeLink" href="#" target="_blank" rel="noopener">Resume <span>↓</span></a>
+        </div>
+        <div class="quick-links" id="quickLinks"></div>
+      </div>
+      <aside class="hero-card">
+        <div class="card-top"><span>PROFILE / 2026</span><span class="pulse-ring"></span></div>
+        <div class="avatar" aria-hidden="true">SB<span>✳</span></div>
+        <h2 data-profile="name"></h2><p data-profile="role"></p>
+        <div class="hero-card-line"></div>
+        <div class="mini-stats"><div><strong>AI/ML</strong><small>Focus area</small></div><div><strong>Python</strong><small>Core language</small></div><div><strong>RAG</strong><small>LLM workflows</small></div></div>
+        <div class="card-foot"><span>OPEN TO OPPORTUNITIES</span><span>●</span></div>
+      </aside>
+      <div class="scroll-cue">SCROLL TO EXPLORE <span>↓</span></div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="section-kicker">01 / ABOUT</div>
+      <div class="section-heading"><h2>Curious by nature.<br><span class="muted">Engineer by practice.</span></h2></div>
+      <div class="about-grid"><p class="about-lead" data-profile="summary"></p>
+        <div class="about-details" id="aboutDetails"></div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-kicker">02 / TOOLKIT</div>
+      <div class="section-heading"><h2>Skills &amp; technologies</h2><p>Tools and concepts I work with across AI/ML application workflows.</p></div>
+      <div class="skills-grid" id="skillsGrid"></div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="section-kicker">03 / EXPERIENCE</div>
+      <div class="section-heading"><h2>Where I've contributed</h2></div>
+      <div class="timeline" id="experienceList"></div>
+    </section>
+
+    <section class="section projects-section" id="projects">
+      <div class="section-kicker">04 / SELECTED WORK</div>
+      <div class="section-heading"><h2>Projects &amp; experiments</h2><p>A selection of academic and hands-on technical work.</p></div>
+      <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+
+    <section class="section education-section" id="education">
+      <div class="section-kicker">05 / BACKGROUND</div>
+      <div class="section-heading"><h2>Education &amp; learning</h2></div>
+      <div class="education-grid"><div><h3>Education</h3><div id="educationList"></div></div><div><h3>Certifications</h3><div id="certificationList"></div></div></div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="section-kicker">06 / GET IN TOUCH</div>
+      <div class="contact-panel"><div><p class="eyebrow">HAVE A ROLE OR PROJECT IN MIND?</p><h2>Let's build something<br><span class="gradient-text">meaningful.</span></h2><p class="contact-note">I’m interested in opportunities across AI/ML, Generative AI, LLM applications and Python development.</p></div>
+        <div class="contact-actions"><a class="button button-primary" id="emailLink" href="#">Send an email ↗</a><a class="text-link" id="linkedinLink" href="#" target="_blank" rel="noopener">Connect on LinkedIn ↗</a><a class="text-link" id="githubLink" href="#" target="_blank" rel="noopener">Explore GitHub ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer><span>© <span id="year"></span> <span data-profile="name"></span></span><span>Designed &amp; built with HTML, CSS and JavaScript.</span><a href="#home">Back to top ↑</a></footer>
+</body>
+</html>
