@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tamatam Surendra Babu | AI &amp; GenAI Engineer</title>
+  <meta
+    name="description"
+    content="Voice-enabled portfolio of Tamatam Surendra Babu — AI/ML Engineer with experience at NVIDIA in Python, Machine Learning, Generative AI, LLMs, and RAG pipelines."
+  />
+
+  <!-- Browser Tab Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Open Graph / Social Share Preview Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tamatam Surendra Babu | AI & GenAI Engineer" />
+  <meta
+    property="og:description"
+    content="AI/ML Engineer with experience at NVIDIA specializing in Python, Generative AI, LLMs, RAG pipelines, and Full-Stack solutions."
+  />
+  <meta property="og:image" content="assets/hero-portrait.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tamatam Surendra Babu | AI & GenAI Engineer" />
+  <meta
+    name="twitter:description"
+    content="AI/ML Engineer with experience at NVIDIA specializing in Python, Generative AI, LLMs, and RAG pipelines."
+  />
+  <meta name="twitter:image" content="assets/hero-portrait.jpg" />
+
+  <!-- Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="90" tabindex="0">
+
+  <!-- ===================== Scroll Progress Bar ===================== -->
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ===================== Ambient Background Layer ===================== -->
+  <div class="bg-effects" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="aurora-blob blob-1"></div>
+    <div class="aurora-blob blob-2"></div>
+    <div class="aurora-blob blob-3"></div>
+    <canvas id="bgCanvas"></canvas>
+  </div>
+
+  <!-- ===================== Stable Bottom-Right 5-Pose Character Dock ===================== -->
+  <aside id="avatarCornerDock" class="avatar-corner-dock" aria-label="Interactive virtual assistant">
+    <div id="avatarCornerStage" class="avatar-corner-stage" title="Click to wave &amp; open Voice Command">
+      <!-- Rotating glowing portal halo behind the transparent character -->
+      <div class="avatar-portal-ring" aria-hidden="true"></div>
+      <div class="avatar-floor-shadow" aria-hidden="true"></div>
+
+      <!-- 5 Exact Transparent Poses (aligned to identical feet baseline) -->
+      <img src="assets/pose-thumbsup.png" alt="Avatar confident thumbs-up pose" class="avatar-pose-img is-active" data-pose="thumbsup" />
+      <img src="assets/pose-wave.png"     alt="Avatar waving greeting pose"      class="avatar-pose-img"           data-pose="wave" />
+      <img src="assets/pose-think.png"    alt="Avatar thinking pose"             class="avatar-pose-img"           data-pose="think" />
+      <img src="assets/pose-explain.png"  alt="Avatar explaining pose"           class="avatar-pose-img"           data-pose="explain" />
+      <img src="assets/pose-talk.png"     alt="Avatar gesturing talk pose"       class="avatar-pose-img"           data-pose="talk" />
+    </div>
+  </aside>
+
+  <!-- ===================== Cursor Effects Layer ===================== -->
+  <div id="cursorGlow" class="cursor-glow" aria-hidden="true"></div>
+  <div id="cursorRing" class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ===================== Modern Floating Glass Pill Navbar ===================== -->
+  <nav id="mainNavbar" class="navbar navbar-expand-lg fixed-top modern-nav-wrap">
+    <div class="modern-nav-dock">
+      <!-- Brand Chip -->
+      <a href="#home" class="nav-brand-chip" aria-label="Tamatam Surendra Babu — Home">
+        <span class="nav-brand-mark">TSB</span>
+        <span class="nav-brand-dot" aria-hidden="true"></span>
+      </a>
+
+      <!-- Center Segmented Navigation Links (Desktop) / Rounded Dropdown (Mobile) -->
+      <div class="collapse navbar-collapse modern-nav-collapse" id="navbarNav">
+        <ul class="navbar-nav modern-nav-links" id="navLinksList">
+          <li class="nav-slider" id="navSlider" aria-hidden="true"></li>
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="#certifications">Certifications</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Right Action Controls -->
+      <div class="d-flex align-items-center gap-2 ms-auto ms-lg-0 flex-shrink-0">
+        <button
+          id="navMicBtn"
+          class="btn btn-sm rounded-pill voice-nav-btn"
+          type="button"
+          aria-label="Open voice command assistant"
+          title="Open Voice Command widget"
+        >
+          <i class="bi bi-mic-fill"></i><span class="d-none d-sm-inline ms-1">Voice</span>
+        </button>
+
+        <button
+          id="speechToggle"
+          class="btn btn-sm rounded-circle icon-btn speech-active"
+          type="button"
+          aria-label="Toggle hover read-aloud"
+          aria-pressed="true"
+          title="Read aloud on hover (desktop) or tap (mobile)"
+        >
+          <i class="bi bi-volume-up" id="speechIcon"></i>
+        </button>
+
+        <button
+          id="themeToggle"
+          class="btn btn-sm rounded-circle icon-btn nav-subtle-btn"
+          type="button"
+          aria-label="Toggle dark mode"
+          title="Toggle light/dark theme"
+        >
+          <i class="bi bi-sun" id="themeIcon"></i>
+        </button>
+
+        <button
+          class="navbar-toggler modern-toggler ms-1"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <i class="bi bi-three-dots-vertical" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== Full-Width Hero Banner ===================== -->
+  <header id="home" class="hero-banner">
+    <!-- Background Portrait & Office Layer -->
+    <div class="hero-media" aria-hidden="true">
+      <img
+        src="assets/hero-portrait.jpg"
+        alt="Tamatam Surendra Babu AI/ML Engineer portrait"
+        class="hero-bg-img"
+      />
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="container hero-content position-relative">
+      <div class="row align-items-center g-4 min-vh-hero py-5">
+        <!-- Left Typography Column -->
+        <div class="col-lg-7 col-xl-6 hero-text-col">
+          <div class="hero-kicker mb-3">
+            <span class="sparkles-icon" aria-hidden="true">&#10024;</span>
+            VOICE-ENABLED MODERN PORTFOLIO
+          </div>
+
+          <h1 class="hero-title text-uppercase mb-3">
+            HI, I&rsquo;M AN<br />
+            <span class="hero-title-highlight">AI &amp; GENAI</span><br />
+            ENGINEER
+          </h1>
+
+          <div class="hero-identity mb-3">
+            <span class="hero-identity-name">Tamatam Surendra Babu</span>
+            <span class="hero-identity-dot" aria-hidden="true">&bull;</span>
+            <span class="hero-identity-loc">Bengaluru, India</span>
+          </div>
+
+          <p class="hero-subtitle mb-4">
+            Building production-grade
+            <span class="ai-term" tabindex="0" data-term="llm">LLM applications</span>,
+            <span class="ai-term" tabindex="0" data-term="rag">RAG pipelines</span>,
+            and reliable machine learning workflows.
+          </p>
+
+          <div class="d-flex flex-wrap align-items-center gap-3 mb-4 pb-lg-2">
+            <a href="#projects" class="btn btn-cyan btn-lg px-4">
+              Explore Projects <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+            <button id="tryVoiceBtn" type="button" class="btn btn-glass btn-lg px-4">
+              <i class="bi bi-mic me-2"></i>Try Voice Command
+            </button>
+          </div>
+
+          <!-- Verified Social Profiles -->
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
+            <a
+              href="https://www.linkedin.com/in/surendra-babu-tamatam-042180219/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-sm btn-glass rounded-pill px-3"
+              aria-label="LinkedIn profile"
+            >
+              <i class="bi bi-linkedin text-cyan me-1"></i> LinkedIn
+            </a>
+            <a
+              href="https://github.com/surendratamatam"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-sm btn-glass rounded-pill px-3"
+              aria-label="GitHub profile"
+            >
+              <i class="bi bi-github text-cyan me-1"></i> GitHub
+            </a>
+          </div>
+
+          <!-- Core Stack Pills (Each opens AI Explainer on hover) -->
+          <div class="d-flex flex-wrap gap-2 hero-pill-row">
+            <button type="button" class="hero-stack-pill ai-term" data-term="genai">GenAI</button>
+            <button type="button" class="hero-stack-pill ai-term" data-term="langchain">LLM Orchestration</button>
+            <button type="button" class="hero-stack-pill ai-term" data-term="python">Python</button>
+            <button type="button" class="hero-stack-pill ai-term" data-term="vectordb">Vector Search</button>
+            <button type="button" class="hero-stack-pill ai-term" data-term="fastapi">FastAPI</button>
+            <button type="button" class="hero-stack-pill ai-term" data-term="cloud">Cloud</button>
+          </div>
+        </div>
+
+        <!-- Right side intentionally kept clean so the portrait stays completely unobstructed -->
+        <div class="col-lg-5 col-xl-6 d-none d-lg-block" aria-hidden="true"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== About / Summary Section ===================== -->
+    <section id="about" class="py-5 section-seam">
+      <div class="container py-lg-4">
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-4">
+            <div class="section-banner section-banner-compact mb-3">
+              <span class="section-kicker-pill">
+                <span class="section-num">01</span>
+                <i class="bi bi-person-badge"></i> About Me
+              </span>
+              <h2 class="section-title mb-2">Professional <span class="section-title-accent">Summary</span></h2>
+              <p class="section-sub mb-0">
+                AI/ML Engineer with experience at NVIDIA, building reliable LLM workflows, retrieval pipelines, and ML systems.
+              </p>
+              <div class="section-meta-row mt-3">
+                <span class="section-meta-pill"><i class="bi bi-stars me-1"></i>NVIDIA &bull; GenAI</span>
+                <span class="section-meta-pill"><i class="bi bi-geo-alt me-1"></i>Bengaluru</span>
+              </div>
+            </div>
+            <div class="d-flex flex-column gap-2 small px-1">
+              <a href="mailto:surendratamatam02@gmail.com" class="link-body-emphasis text-decoration-none">
+                <i class="bi bi-envelope-fill text-cyan me-2"></i>surendratamatam02@gmail.com
+              </a>
+              <a href="tel:+919121415987" class="link-body-emphasis text-decoration-none">
+                <i class="bi bi-telephone-fill text-cyan me-2"></i>+91 9121415987
+              </a>
+              <span class="text-body-secondary">
+                <i class="bi bi-geo-alt-fill text-cyan me-2"></i>Bengaluru, Karnataka, 560037
+              </span>
+            </div>
+          </div>
+
+          <div class="col-lg-8">
+            <div class="card glow-card shadow-sm expandable-card" data-narrate="about-summary" role="button" tabindex="0" aria-expanded="false">
+              <div class="card-body p-4">
+                <div class="expand-header">
+                  <div class="d-flex align-items-center gap-3 min-w-0">
+                    <div class="skill-icon"><i class="bi bi-person-vcard"></i></div>
+                    <div class="min-w-0">
+                      <h3 class="h5 fw-bold mb-0">Tamatam Surendra Babu &mdash; AI/ML Engineer</h3>
+                      <div class="small text-body-secondary">NVIDIA Graphics &bull; GenAI, LLMs &amp; RAG &bull; Click to read full summary</div>
+                    </div>
+                  </div>
+                  <span class="expand-chevron" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
+                </div>
+
+                <div class="expand-panel">
+                  <div class="expand-inner">
+                    <div class="pt-3 mt-3 border-top border-secondary border-opacity-25">
+                      <p class="mb-4 lh-lg text-body-secondary">
+                        AI/ML Engineer with professional experience at NVIDIA and hands-on exposure to Python,
+                        Machine Learning, Generative AI, Large Language Models (LLMs), and Retrieval-Augmented
+                        Generation (RAG). Skilled in building LLM application workflows, integrating model APIs,
+                        processing documents, generating embeddings, and implementing semantic retrieval with
+                        vector databases. Strong foundation in data preprocessing, feature engineering, model
+                        training, and evaluation using Scikit-learn, Pandas, NumPy, TensorFlow, and PyTorch.
+                        Familiar with LangChain, OpenAI APIs, Hugging Face, FastAPI, Flask, AWS, Docker, NVIDIA
+                        NeMo, and NVIDIA NIM.
+                      </p>
+
+                      <div class="row g-3 pt-3 border-top border-secondary border-opacity-25">
+                        <div class="col-sm-6 col-md-4">
+                          <div class="small text-body-secondary">Previous Role</div>
+                          <div class="fw-semibold">NVIDIA Graphics Pvt. Ltd.</div>
+                        </div>
+                        <div class="col-sm-6 col-md-4">
+                          <div class="small text-body-secondary">Graduation</div>
+                          <div class="fw-semibold">April 2025 (B.Tech CSE)</div>
+                        </div>
+                        <div class="col-sm-6 col-md-4">
+                          <div class="small text-body-secondary">Primary Focus</div>
+                          <div class="fw-semibold">GenAI, RAG &amp; ML</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Experience Section ===================== -->
+    <section id="experience" class="py-5">
+      <div class="container py-lg-4">
+        <div class="section-banner mb-5">
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+            <div>
+              <span class="section-kicker-pill">
+                <span class="section-num">02</span>
+                <i class="bi bi-briefcase"></i> Career
+              </span>
+              <h2 class="section-title mb-2">Professional <span class="section-title-accent">Experience</span></h2>
+              <p class="section-sub mb-0">
+                Hands-on roles in AI/ML workflows, LLM application engineering, and software development.
+              </p>
+            </div>
+            <div class="section-meta-row">
+              <span class="section-meta-pill"><i class="bi bi-building me-1"></i>NVIDIA &amp; Salesforce</span>
+              <span class="section-meta-pill"><i class="bi bi-calendar3 me-1"></i>2024 &ndash; 2026</span>
+            </div>
+          </div>
+          <div class="section-banner-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="timeline">
+          <!-- NVIDIA -->
+          <div class="timeline-item mb-4">
+            <span class="timeline-dot"></span>
+            <div class="card glow-card shadow-sm expandable-card" data-narrate="exp-nvidia" role="button" tabindex="0" aria-expanded="false">
+              <div class="card-body p-4">
+                <div class="expand-header">
+                  <div class="flex-grow-1 min-w-0">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                      <div>
+                        <h3 class="h5 fw-bold mb-1">Associate AIML Engineer</h3>
+                        <div class="text-cyan fw-semibold">NVIDIA Graphics Pvt. Ltd.</div>
+                      </div>
+                      <div class="text-md-end small text-body-secondary">
+                        <span class="badge bg-body-secondary text-body border fw-medium mb-1">
+                          <i class="bi bi-calendar3 me-1"></i> Oct 2025 &ndash; Aug 2026
+                        </span>
+                        <div><i class="bi bi-geo-alt me-1"></i> Bengaluru, India</div>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="expand-chevron" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
+                </div>
+
+                <div class="expand-panel">
+                  <div class="expand-inner">
+                    <ul class="mb-0 mt-3 pt-3 border-top border-secondary border-opacity-25 text-body-secondary lh-lg ps-3">
+                      <li>Contributed to AI/ML and Generative AI workflows involving large language models and retrieval-augmented generation concepts.</li>
+                      <li>Used Python and LangChain to develop and connect components of LLM application workflows.</li>
+                      <li>Worked with document ingestion and preparation steps, including text extraction, chunking, embedding generation, and retrieval for RAG workflows.</li>
+                      <li>Used vector database technologies including FAISS and ChromaDB for vector storage, similarity search, and semantic retrieval.</li>
+                      <li>Integrated LLM capabilities through OpenAI APIs and explored Hugging Face models and libraries for NLP and transformer-based applications.</li>
+                      <li>Applied prompt design and response evaluation practices to assess contextual relevance, answer quality, and potential hallucinations.</li>
+                      <li>Worked with API development concepts using FastAPI/Flask and REST interfaces to connect application components.</li>
+                      <li>Gained exposure to NVIDIA AI, AWS, and Docker in the context of AI application workflows.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Salesforce -->
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div class="card glow-card shadow-sm expandable-card" data-narrate="exp-salesforce" role="button" tabindex="0" aria-expanded="false">
+              <div class="card-body p-4">
+                <div class="expand-header">
+                  <div class="flex-grow-1 min-w-0">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                      <div>
+                        <h3 class="h5 fw-bold mb-1">Salesforce Developer Intern</h3>
+                        <div class="text-cyan fw-semibold">Salesforce</div>
+                      </div>
+                      <div class="text-md-end small text-body-secondary">
+                        <span class="badge bg-body-secondary text-body border fw-medium">
+                          <i class="bi bi-calendar3 me-1"></i> May 2024 &ndash; Jun 2024
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="expand-chevron" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
+                </div>
+
+                <div class="expand-panel">
+                  <div class="expand-inner">
+                    <div class="mt-3 pt-3 border-top border-secondary border-opacity-25">
+                      <p class="small text-body-secondary mb-3">
+                        Customized and enhanced Salesforce CRM applications using Apex, Visualforce, and Lightning Web Components (LWC), focusing on system efficiency and external API integrations.
+                      </p>
+
+                      <ul class="mb-3 text-body-secondary lh-lg ps-3 small">
+                        <li><strong>Platform Customization:</strong> Developed and customized Apex classes, triggers, Visualforce pages, reusable responsive LWCs, and dynamic dashboards/data views.</li>
+                        <li><strong>Database Operations:</strong> Wrote efficient SOQL and SOSL queries for lead management, contact tracking, and sales data reporting.</li>
+                        <li><strong>API Integration &amp; Automation:</strong> Connected external services via REST/SOAP APIs, managed metadata deployments with Salesforce CLI, and automated workflows using Process Builder and Apex Triggers.</li>
+                        <li><strong>Testing &amp; Optimization:</strong> Built Apex test classes for deployment readiness and debugged/optimized queries to reduce redundant operations and improve CRM usability.</li>
+                      </ul>
+
+                      <div class="d-flex flex-wrap gap-2">
+                        <span class="skill-badge" data-term="apex">Apex</span>
+                        <span class="skill-badge" data-term="lwc">LWC</span>
+                        <span class="skill-badge">Visualforce</span>
+                        <span class="skill-badge" data-term="soql">SOQL / SOSL</span>
+                        <span class="skill-badge">Salesforce CLI</span>
+                        <span class="skill-badge">REST / SOAP APIs</span>
+                        <span class="skill-badge">Process Builder</span>
+                        <span class="skill-badge">Postman</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Technical Projects Section ===================== -->
+    <section id="projects" class="py-5 section-seam">
+      <div class="container py-lg-4">
+        <div class="section-banner mb-5">
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+            <div>
+              <span class="section-kicker-pill">
+                <span class="section-num">03</span>
+                <i class="bi bi-rocket-takeoff"></i> Selected Work
+              </span>
+              <h2 class="section-title mb-2">Technical <span class="section-title-accent">Projects</span></h2>
+              <p class="section-sub mb-0">
+                Practical builds across Machine Learning, Deep Learning, Computer Vision, and Full-Stack Web Development.
+              </p>
+            </div>
+
+            <div class="btn-group project-filter-group" role="group" aria-label="Filter projects by category">
+              <button type="button" class="btn btn-sm btn-cyan filter-btn active" data-filter="all">All</button>
+              <button type="button" class="btn btn-sm btn-outline-info filter-btn" data-filter="ml">Machine Learning</button>
+              <button type="button" class="btn btn-sm btn-outline-info filter-btn" data-filter="dl">Deep Learning</button>
+              <button type="button" class="btn btn-sm btn-outline-info filter-btn" data-filter="web">Web Dev</button>
+            </div>
+          </div>
+          <div class="section-banner-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="row g-4 align-items-start" id="projectsGrid">
+          <!-- Project 1: Optimized Spam Detection -->
+          <div class="col-md-6 col-lg-4 project-item" data-category="ml">
+            <div class="card glow-card tilt-card shadow-sm project-card expandable-card" data-narrate="proj-spam" role="button" tabindex="0" aria-expanded="false">
+              <div class="card-body p-4">
+                <div class="expand-header align-items-start">
+                  <div class="flex-grow-1 min-w-0">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                      <div class="project-icon"><i class="bi bi-shield-check"></i></div>
+                      <span class="badge cyan-subtle-badge">ML &amp; NLP</span>
+                      <span class="badge bg-body-secondary text-body border small">2024 &ndash; 2025</span>
+                    </div>
+                    <h3 class="h6 fw-bold mb-0 lh-base">
+                      Optimized Spam Detection (Autoencoder, SCSO &amp; XGBoost)
+                    </h3>
+                  </div>
+                  <span class="expand-chevron expand-chevron-sm" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
+                </div>
+
+                <div class="expand-panel">
+                  <div class="expand-inner">
+                    <div class="pt-3 mt-3 border-top border-secondary border-opacity-25">
+                      <p class="text-body-secondary small mb-2">
+                        NLP-based system classifying emails/messages as spam or ham while minimizing false positives using SMOTE, TF-IDF, Autoencoder, and SCSO-tuned XGBoost.
+                      </p>
+                      <div class="small text-cyan fw-semibold mb-3">
+                        <i class="bi bi-graph-up-arrow me-1"></i>98&ndash;99% Test Accuracy &bull; Flask Demo
+                      </div>
+
+                      <div class="d-flex flex-wrap gap-2 mb-4">
+                        <span class="skill-badge" data-term="python">Python</span>
+                        <span class="skill-badge">NLTK</span>
+                        <span class="skill-badge">Scikit-learn</span>
+                        <span class="skill-badge">TF-IDF</span>
+                        <span class="skill-badge" data-term="autoencoder">Autoencoder</span>
+                        <span class="skill-badge" data-term="scso">SCSO</span>
+                        <span class="skill-badge" data-term="xgboost">XGBoost</span>
+                        <span class="skill-badge">SMOTE</span>
+                      </div>
+
+                      <button
+                        type="button"
+                        class="btn btn-outline-info btn-sm view-project-btn"
+                        data-project-id="spam-detection"
+                      >
+                        View Full Details <i class="bi bi-arrow-right ms-1"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2: Face Mask Detection System -->
+          <div class="col-md-6 col-lg-4 project-item" data-category="dl">
+            <div class="card glow-card tilt-card shadow-sm project-card expandable-card" data-narrate="proj-mask" role="button" tabindex="0" aria-expanded="false">
+              <div class="card-body p-4">
+                <div class="expand-header align-items-start">
+                  <div class="flex-grow-1 min-w-0">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                      <div class="project-icon"><i class="bi bi-camera"></i></div>
+                      <span class="badge cyan-subtle-badge">Deep Learning &amp; CV</span>
+                      <span class="badge bg-body-secondary text-body border small">2024</span>
+                    </div>
+                    <h3 class="h6 fw-bold mb-0 lh-base">
+                      Face Mask Detection System (Real-Time AI)
+                    </h3>
+                  </div>
+                  <span class="expand-chevron expand-chevron-sm" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
+                </div>
+
+                <div class="expand-panel">
+                  <div class="expand-inner">
+                    <div class="pt-3 mt-3 border-top border-secondary border-opacity-25">
+                      <p class="text-body-secondary small mb-2">
+                        Real-time computer vision system using a TensorFlow/Keras CNN and OpenCV face detector to classify Mask vs. No Mask with green/red bounding boxes.
+                      </p>
+                      <div class="small text-cyan fw-semibold mb-3">
+                        <i class="bi bi-speedometer2 me-1"></i>~97% Accuracy &bull; 20&ndash;30 FPS Live
+                      </div>
+
+                      <div class="d-flex flex-wrap gap-2 mb-4">
+                        <span class="skill-badge" data-term="python">Python</span>
+                        <span class="skill-badge" data-term="tensorflow">TensorFlow</span>
+                        <span class="skill-badge">Keras</span>
+                        <span class="skill-badge" data-term="opencv">OpenCV</span>
+                        <span class="skill-badge" data-term="cnn">CNN</span>
+                        <span class="skill-badge">NumPy</span>
+                      </div>
+
+                      <button
+                        type="button"
+                        class="btn btn-outline-info btn-sm view-project-btn"
+                        data-project-id="mask-detection"
+                      >
+                        View Full Details <i class="bi bi-arrow-right ms-1"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3: Spotify Clone (Full-Stack Web Dev) -->
+          <div class="col-md-6 col-lg-4 project-item" data-category="web">
+            <div class="card glow-card tilt-card shadow-sm project-card expandable-card" data-narrate="proj-spotify" role="button" tabindex="0" aria-expanded="false">
+              <div class="card-body p-4">
+                <div class="expand-header align-items-start">
+                  <div class="flex-grow-1 min-w-0">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                      <div class="project-icon"><i class="bi bi-music-note-beamed"></i></div>
+                      <span class="badge cyan-subtle-badge">Full-Stack Web</span>
+                      <span class="badge bg-body-secondary text-body border small">2023</span>
+                    </div>
+                    <h3 class="h6 fw-bold mb-0 lh-base">
+                      Spotify Clone &mdash; Music Streaming Platform
+                    </h3>
+                  </div>
+                  <span class="expand-chevron expand-chevron-sm" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
+                </div>
+
+                <div class="expand-panel">
+                  <div class="expand-inner">
+                    <div class="pt-3 mt-3 border-top border-secondary border-opacity-25">
+                      <p class="text-body-secondary small mb-2">
+                        Full-stack music streaming web app replicating login, song browsing, playlists, and real-time audio playback with Spotify API &amp; JWT authentication.
+                      </p>
+                      <div class="small text-cyan fw-semibold mb-3">
+                        <i class="bi bi-shield-lock me-1"></i>JWT / OAuth &bull; Responsive UI
+                      </div>
+
+                      <div class="d-flex flex-wrap gap-2 mb-4">
+                        <span class="skill-badge" data-term="react">React.js</span>
+                        <span class="skill-badge" data-term="nodejs">Node.js</span>
+                        <span class="skill-badge">Express.js</span>
+                        <span class="skill-badge">MongoDB / Firebase</span>
+                        <span class="skill-badge">Spotify API</span>
+                        <span class="skill-badge" data-term="jwt">JWT / OAuth</span>
+                      </div>
+
+                      <button
+                        type="button"
+                        class="btn btn-outline-info btn-sm view-project-btn"
+                        data-project-id="spotify-clone"
+                      >
+                        View Full Details <i class="bi bi-arrow-right ms-1"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Technical Skills Section ===================== -->
+    <section id="skills" class="py-5">
+      <div class="container py-lg-4">
+        <div class="section-banner section-banner-center text-center mb-5">
+          <span class="section-kicker-pill mx-auto">
+            <span class="section-num">04</span>
+            <i class="bi bi-cpu"></i> Capabilities
+          </span>
+          <h2 class="section-title mb-2">Technical <span class="section-title-accent">Skills</span></h2>
+          <p class="section-sub mx-auto mb-3">
+            Hover any card for a polite full summary, or click any <span class="skill-legend-dot"></span> highlighted skill for an AI Explainer.
+          </p>
+          <div class="section-meta-row justify-content-center">
+            <span class="section-meta-pill"><i class="bi bi-grid-3x3-gap me-1"></i>8 Core Domains</span>
+            <span class="section-meta-pill"><i class="bi bi-volume-up me-1"></i>Voice Explained</span>
+          </div>
+          <div class="section-banner-line section-banner-line-center" aria-hidden="true"></div>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4 align-items-start">
+          <!-- Programming -->
+          <div class="col">
+            <div class="card glow-card skill-card expandable-card" data-narrate="skill-prog" role="button" tabindex="0" aria-expanded="false">
+              <div class="card-body p-4">
+                <div class="skill-card-head">
+                  <div class="skill-icon"><i class="bi bi-code-slash"></i></div>
+                  <div class="skill-head-text">
+                    <h3 class="h6 fw-bold mb-0">Programming</h3>
+                    <span class="skill-head-sub">Core Foundations</span>
+                  </div>
+                  <span class="skill-count">04</span>
+                  <span class="expand-chevron expand-chevron-sm" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
+                </div>
+                <div class="expand-panel">
+                  <div class="expand-inner">
+                    <div class="skill-pill-wrap pt-3 mt-3 border-top border-secondary border-opacity-25">
+                      <span class="skill-badge" data-term="python">Python</span>
+                      <span class="skill-badge">SQL</span>
+                      <span class="skill-badge">OOP</span>
+                      <span class="skill-badge">DSA</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Machine Learning -->
+          <div class="col">
+            <div class="card glow-card skill-card expandable-card" data-narrate="skill-ml" role="button" tabindex="0" aria-expanded="false">
+              <div class="card-body p-4">
+                <div class="skill-card-head">
+                  <div class="skill-icon"><i class="bi bi-graph-up-arrow"></i></div>
+                  <div class="skill-head-text">
+                    <h3 class="h6 fw-bold mb-0">Machine Learning</h3>
+                    <span class="skill-head-sub">Modeling &amp; Data</span>
+                  </div>
+                  <span class="skill-count">08</span>
+                  <span class="expand-chevron expand-chevron-sm" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
+                </div>
+                <div class="expand-panel">
+                  <div class="expand-inner">
+                    <div class="skill-pill-wrap pt-3 mt-3 border-top border-secondary border-opacity-25">
+                      <span class="skill-badge">Supervised</span>
+                      <span class="skill-badge">Unsupervised</span>
+                      <span class="skill-badge">Preprocessing</span>
+                      <span class="skill-badge">EDA</span>
+                      <span class="skill-badge">Feature Eng.</span>
+                      <span class="skill-badge">Model Eval</span>
+                      <span class="skill-badge">Scikit-learn</span>
+                      <span class="skill-badge" data-term="xgboost">XGBoost</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Deep Learning -->
+          <div class="col">
+            <div class="card glow-card skill-card expandable-card" data-narrate="skill-dl" role="button" tabindex="0" aria-expanded="false">
+              <div class="card-body p-4">
+                <div class="skill-card-head">
+                  <div class="skill-icon"><i class="bi bi-diagram-3"></i></div>
+                  <div class="skill-head-text">
+                    <h3 class="h6 fw-bold mb-0">Deep Learning</h3>
+                    <span class="skill-head-sub">Neural Vision &amp; Seq.</span>
+                  </div>
+                  <span class="skill-count">06</span>
+                  <span class="expand-chevron expand-chevron-sm" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
+                </div>
+                <div class="expand-panel">
+                  <div class="expand-inner">
+                    <div class="skill-pill-wrap pt-3 mt-3 border-top border-secondary border-opacity-25">
+                      <span class="skill-badge">Neural Networks</span>
+                      <span class="skill-badge" data-term="cnn">CNN</span>
+                      <span class="skill-badge">RNN</span>
+                      <span class="skill-badge" data-term="autoencoder">Autoencoders</span>
+                      <span class="skill-badge" data-term="tensorflow">TensorFlow</span>
+                      <span class="skill-badge" data-term="pytorch">PyTorch</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Generative AI & LLMs -->
+          <div class="col">
+            <div class="card glow-card skill-card expandable-card" data-narrate="skill-genai" role="button" tabindex="0" aria-expanded="false">
+              <div class="card-body p-4">
+                <div class="skill-card-head">
+                  <div class="skill-icon"><i class="bi bi-stars"></i></div>
+                  <div class="skill-head-text">
+                    <h3 class="h6 fw-bold mb-0">GenAI &amp; LLMs</h3>
+                    <span class="skill-head-sub">Foundation Models</span>
+                  </div>
+                  <span class="skill-count">08</span>
+                  <span class="expand-chevron expand-chevron-sm" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
+                </div>
+                <div class="expand-panel">
+                  <div class="expand-inner">
+                    <div class="skill-pill-wrap pt-3 mt-3 border-top border-secondary border-opacity-25">
+                      <span class="skill-badge" data-term="genai">Generative AI</span>
+                      <span class="skill-badge" data-term="llm">LLMs</span>
+                      <span class="skill-badge">GPT</span>
+                      <span class="skill-badge">OpenAI API</span>
+                      <span class="skill-badge" data-term="huggingface">Hugging Face</span>
+                      <span class="skill-badge">Prompt Eng.</span>
+                      <span class="skill-badge">Tokenization</span>
+                      <span class="skill-badge" data-term="embeddings">Embeddings</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RAG & Vector Search -->
+          <div class="col">
+            <div class="card glow-card skill-card expandable-card" data-narrate="skill-rag" role="button" tabindex="0" aria-expanded="false">
+              <div class="card-body p-4">
+                <div class="skill-card-head">
+                  <div class="skill-icon"><i class="bi bi-search"></i></div>
+                  <div class="skill-head-text">
+                    <h3 class="h6 fw-bold mb-0">RAG &amp; Vectors</h3>
+                    <span class="skill-head-sub">Retrieval Pipelines</span>
+                  </div>
+                  <span class="skill-count">08</span>
+                  <span class="expand-chevron expand-chevron-sm" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
+                </div>
+                <div class="expand-panel">
+                  <div class="expand-inner">
+                    <div class="skill-pill-wrap pt-3 mt-3 border-top border-secondary border-opacity-25">
+                      <span class="skill-badge" data-term="rag">RAG</span>
+                      <span class="skill-badge" data-term="langchain">LangChain</span>
+                      <span class="skill-badge">Doc Loading</span>
+                      <span class="skill-badge">Chunking</span>
+                      <span class="skill-badge" data-term="vectordb">FAISS</span>
+                      <span class="skill-badge" data-term="vectordb">ChromaDB</span>
+                      <span class="skill-badge" data-term="vectordb">Pinecone</span>
+                      <span class="skill-badge">Semantic Search</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Backend & Tools -->
+          <div class="col">
+            <div class="card glow-card skill-card expandable-card" data-narrate="skill-backend" role="button" tabindex="0" aria-expanded="false">
+              <div class="card-body p-4">
+                <div class="skill-card-head">
+                  <div class="skill-icon"><i class="bi bi-hdd-network"></i></div>
+                  <div class="skill-head-text">
+                    <h3 class="h6 fw-bold mb-0">Backend &amp; Tools</h3>
+                    <span class="skill-head-sub">APIs &amp; Workflow</span>
+                  </div>
+                  <span class="skill-count">07</span>
+                  <span class="expand-chevron expand-chevron-sm" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
+                </div>
+                <div class="expand-panel">
+                  <div class="expand-inner">
+                    <div class="skill-pill-wrap pt-3 mt-3 border-top border-secondary border-opacity-25">
+                      <span class="skill-badge" data-term="fastapi">FastAPI</span>
+                      <span class="skill-badge">Flask</span>
+                      <span class="skill-badge">REST APIs</span>
+                      <span class="skill-badge">JSON</span>
+                      <span class="skill-badge">Streamlit</span>
+                      <span class="skill-badge">Git &amp; GitHub</span>
+                      <span class="skill-badge">Linux</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cloud & Deployment -->
+          <div class="col">
+            <div class="card glow-card skill-card expandable-card" data-narrate="skill-cloud" role="button" tabindex="0" aria-expanded="false">
+              <div class="card-body p-4">
+                <div class="skill-card-head">
+                  <div class="skill-icon"><i class="bi bi-cloud-check"></i></div>
+                  <div class="skill-head-text">
+                    <h3 class="h6 fw-bold mb-0">Cloud &amp; MLOps</h3>
+                    <span class="skill-head-sub">Deploy &amp; Scale</span>
+                  </div>
+                  <span class="skill-count">04</span>
+                  <span class="expand-chevron expand-chevron-sm" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
+                </div>
+                <div class="expand-panel">
+                  <div class="expand-inner">
+                    <div class="skill-pill-wrap pt-3 mt-3 border-top border-secondary border-opacity-25">
+                      <span class="skill-badge" data-term="cloud">AWS</span>
+                      <span class="skill-badge" data-term="docker">Docker</span>
+                      <span class="skill-badge" data-term="nemo">NVIDIA NeMo</span>
+                      <span class="skill-badge" data-term="nemo">NVIDIA NIM</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Evaluation -->
+          <div class="col">
+            <div class="card glow-card skill-card expandable-card" data-narrate="skill-eval" role="button" tabindex="0" aria-expanded="false">
+              <div class="card-body p-4">
+                <div class="skill-card-head">
+                  <div class="skill-icon"><i class="bi bi-clipboard-check"></i></div>
+                  <div class="skill-head-text">
+                    <h3 class="h6 fw-bold mb-0">AI Evaluation</h3>
+                    <span class="skill-head-sub">Quality &amp; Safety</span>
+                  </div>
+                  <span class="skill-count">04</span>
+                  <span class="expand-chevron expand-chevron-sm" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
+                </div>
+                <div class="expand-panel">
+                  <div class="expand-inner">
+                    <div class="skill-pill-wrap pt-3 mt-3 border-top border-secondary border-opacity-25">
+                      <span class="skill-badge" data-term="eval">Response Eval</span>
+                      <span class="skill-badge">Prompt Testing</span>
+                      <span class="skill-badge" data-term="eval">Hallucination Check</span>
+                      <span class="skill-badge">Retrieval Relevance</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 05: Education Section ===================== -->
+    <section id="education" class="py-5 section-seam">
+      <div class="container py-lg-4">
+        <div class="section-banner mb-5">
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+            <div>
+              <span class="section-kicker-pill">
+                <span class="section-num">05</span>
+                <i class="bi bi-mortarboard"></i> Academics
+              </span>
+              <h2 class="section-title mb-2">Education <span class="section-title-accent">Journey</span></h2>
+              <p class="section-sub mb-0">
+                Progressive academic foundation from High School and Electrical Engineering Diploma to Computer Science.
+              </p>
+            </div>
+            <div class="section-meta-row">
+              <span class="section-meta-pill"><i class="bi bi-mortarboard me-1"></i>B.Tech &bull; Diploma &bull; SSC</span>
+              <span class="section-meta-pill"><i class="bi bi-award me-1"></i>2019 &ndash; 2025</span>
+            </div>
+          </div>
+          <div class="section-banner-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="row g-4 align-items-start">
+          <!-- B.Tech -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card glow-card shadow-sm expandable-card" data-narrate="edu-btech" role="button" tabindex="0" aria-expanded="false">
+              <div class="card-body p-4">
+                <div class="expand-header align-items-start">
+                  <div class="flex-grow-1 min-w-0">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                      <div class="skill-icon mb-0"><i class="bi bi-mortarboard"></i></div>
+                      <span class="badge cyan-subtle-badge">B.Tech</span>
+                    </div>
+                    <h3 class="h6 fw-bold mb-0 lh-base">Computer Science &amp; Engineering</h3>
+                  </div>
+                  <span class="expand-chevron expand-chevron-sm" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
+                </div>
+                <div class="expand-panel">
+                  <div class="expand-inner">
+                    <div class="pt-3 mt-3 border-top border-secondary border-opacity-25">
+                      <p class="fw-medium mb-2 small">Sree Vidyanikethan Engineering College</p>
+                      <div class="d-flex flex-wrap gap-2 small">
+                        <span class="badge bg-body-secondary text-body border">CGPA: 8.3 / 10</span>
+                        <span class="badge bg-body-secondary text-body border">Graduated Apr 2025</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Diploma -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card glow-card shadow-sm expandable-card" data-narrate="edu-diploma" role="button" tabindex="0" aria-expanded="false">
+              <div class="card-body p-4">
+                <div class="expand-header align-items-start">
+                  <div class="flex-grow-1 min-w-0">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                      <div class="skill-icon mb-0"><i class="bi bi-lightning-charge"></i></div>
+                      <span class="badge cyan-subtle-badge">Diploma</span>
+                    </div>
+                    <h3 class="h6 fw-bold mb-0 lh-base">Electrical &amp; Electronics Eng. (EEE)</h3>
+                  </div>
+                  <span class="expand-chevron expand-chevron-sm" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
+                </div>
+                <div class="expand-panel">
+                  <div class="expand-inner">
+                    <div class="pt-3 mt-3 border-top border-secondary border-opacity-25">
+                      <p class="fw-medium mb-2 small">Government Polytechnic College</p>
+                      <div class="d-flex flex-wrap gap-2 small">
+                        <span class="badge bg-body-secondary text-body border">CGPA: 8.0 / 10</span>
+                        <span class="badge bg-body-secondary text-body border">Apr 2022</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- High School SSC -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card glow-card shadow-sm expandable-card" data-narrate="edu-ssc" role="button" tabindex="0" aria-expanded="false">
+              <div class="card-body p-4">
+                <div class="expand-header align-items-start">
+                  <div class="flex-grow-1 min-w-0">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                      <div class="skill-icon mb-0"><i class="bi bi-book"></i></div>
+                      <span class="badge cyan-subtle-badge">High School</span>
+                    </div>
+                    <h3 class="h6 fw-bold mb-0 lh-base">Secondary School Certificate (SSC)</h3>
+                  </div>
+                  <span class="expand-chevron expand-chevron-sm" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
+                </div>
+                <div class="expand-panel">
+                  <div class="expand-inner">
+                    <div class="pt-3 mt-3 border-top border-secondary border-opacity-25">
+                      <p class="fw-medium mb-2 small">A.P. Model School</p>
+                      <div class="d-flex flex-wrap gap-2 small">
+                        <span class="badge bg-body-secondary text-body border">CGPA: 8.3 / 10</span>
+                        <span class="badge bg-body-secondary text-body border">Apr 2019</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 06: Certifications Section ===================== -->
+    <section id="certifications" class="py-5 section-seam">
+      <div class="container py-lg-4">
+        <div class="section-banner mb-5">
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+            <div>
+              <span class="section-kicker-pill">
+                <span class="section-num">06</span>
+                <i class="bi bi-patch-check"></i> Credentials
+              </span>
+              <h2 class="section-title mb-2">Professional <span class="section-title-accent">Certifications</span></h2>
+              <p class="section-sub mb-0">
+                Industry-recognized simulations and foundational certifications in GenAI, analytics, and IT.
+              </p>
+            </div>
+            <div class="section-meta-row">
+              <span class="section-meta-pill"><i class="bi bi-patch-check me-1"></i>3 Credentials</span>
+            </div>
+          </div>
+          <div class="section-banner-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="row g-4 align-items-start">
+          <!-- Tata iQ -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card glow-card shadow-sm expandable-card" data-narrate="cert-tata" role="button" tabindex="0" aria-expanded="false">
+              <div class="card-body p-4">
+                <div class="expand-header align-items-start">
+                  <div class="flex-grow-1 min-w-0">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                      <div class="skill-icon mb-0"><i class="bi bi-patch-check"></i></div>
+                      <span class="badge cyan-subtle-badge">Forage &bull; 2026</span>
+                    </div>
+                    <h3 class="h6 fw-bold mb-0 lh-base">Tata iQ &ndash; GenAI Powered Data Analytics</h3>
+                  </div>
+                  <span class="expand-chevron expand-chevron-sm" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
+                </div>
+                <div class="expand-panel">
+                  <div class="expand-inner">
+                    <div class="pt-3 mt-3 border-top border-secondary border-opacity-25">
+                      <p class="fw-medium mb-2 small">Job Simulation, Forage &bull; October 2026</p>
+                      <p class="small text-body-secondary mb-0">
+                        Practical exercises in exploratory data analysis, data preprocessing, risk profiling,
+                        ethical AI, and agentic AI strategy.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Google Data Analytics -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card glow-card shadow-sm expandable-card" data-narrate="cert-google" role="button" tabindex="0" aria-expanded="false">
+              <div class="card-body p-4">
+                <div class="expand-header align-items-start">
+                  <div class="flex-grow-1 min-w-0">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                      <div class="skill-icon mb-0"><i class="bi bi-bar-chart-line"></i></div>
+                      <span class="badge cyan-subtle-badge">Google</span>
+                    </div>
+                    <h3 class="h6 fw-bold mb-0 lh-base">Google Data Analytics Certificate</h3>
+                  </div>
+                  <span class="expand-chevron expand-chevron-sm" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
+                </div>
+                <div class="expand-panel">
+                  <div class="expand-inner">
+                    <div class="pt-3 mt-3 border-top border-secondary border-opacity-25">
+                      <p class="small text-body-secondary mb-0">
+                        Structured training covering data cleaning, analysis, visualization, SQL, spreadsheets,
+                        and data-driven decision making.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SSC Vocational IT -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card glow-card shadow-sm expandable-card" data-narrate="cert-ssc-it" role="button" tabindex="0" aria-expanded="false">
+              <div class="card-body p-4">
+                <div class="expand-header align-items-start">
+                  <div class="flex-grow-1 min-w-0">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                      <div class="skill-icon mb-0"><i class="bi bi-pc-display"></i></div>
+                      <span class="badge cyan-subtle-badge">Vocational</span>
+                    </div>
+                    <h3 class="h6 fw-bold mb-0 lh-base">SSC Vocational (IT) Certificate</h3>
+                  </div>
+                  <span class="expand-chevron expand-chevron-sm" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
+                </div>
+                <div class="expand-panel">
+                  <div class="expand-inner">
+                    <div class="pt-3 mt-3 border-top border-secondary border-opacity-25">
+                      <p class="small text-body-secondary mb-0">
+                        Foundational vocational certification in Information Technology completed alongside Secondary School studies.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 07: Volunteer Experience & Hobbies Section ===================== -->
+    <section id="volunteer" class="py-5 section-seam">
+      <div class="container py-lg-4">
+        <div class="section-banner mb-5">
+          <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+            <div>
+              <span class="section-kicker-pill">
+                <span class="section-num">07</span>
+                <i class="bi bi-people"></i> Leadership &amp; Beyond Code
+              </span>
+              <h2 class="section-title mb-2">Volunteer Experience &amp; <span class="section-title-accent">Hobbies</span></h2>
+              <p class="section-sub mb-0">
+                Community initiatives, student leadership, and the creative pursuits that fuel curiosity outside engineering.
+              </p>
+            </div>
+          </div>
+          <div class="section-banner-line" aria-hidden="true"></div>
+        </div>
+
+        <div class="row g-4 align-items-start" data-narrate="volunteer-exp">
+          <div class="col-md-6 col-lg-4">
+            <div class="card glow-card shadow-sm h-100">
+              <div class="card-body p-4">
+                <div class="skill-icon mb-3"><i class="bi bi-calendar-event"></i></div>
+                <h3 class="h6 fw-bold mb-2">TAIT &amp; Mohana Mantra</h3>
+                <p class="small text-body-secondary mb-0">
+                  Organized college events and coordinated activities at Sree Vidyanikethan Engineering College.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card glow-card shadow-sm h-100">
+              <div class="card-body p-4">
+                <div class="skill-icon mb-3"><i class="bi bi-hand-thumbs-up"></i></div>
+                <h3 class="h6 fw-bold mb-2">NSS Volunteer</h3>
+                <p class="small text-body-secondary mb-0">
+                  Served in the National Service Scheme, strengthening collaboration, community focus, and leadership skills.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card glow-card shadow-sm h-100">
+              <div class="card-body p-4">
+                <div class="skill-icon mb-3"><i class="bi bi-award"></i></div>
+                <h3 class="h6 fw-bold mb-2">ASPL &amp; SP Leadership</h3>
+                <p class="small text-body-secondary mb-0">
+                  Appointed as <strong>ASPL (9th grade)</strong> and <strong>SP (10th grade)</strong>, organizing various school events and programs.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Merged Subsection: Hobbies & Interests -->
+        <div id="hobbies" class="merged-subblock mt-5 pt-4">
+          <div class="merged-subhead text-center mb-4">
+            <span class="merged-eyebrow"><i class="bi bi-heart me-1"></i>Beyond Code</span>
+            <h3 class="h4 fw-bold mb-1">Hobbies &amp; <span class="section-title-accent">Interests</span></h3>
+            <p class="small text-body-secondary mb-0">
+              Activities that keep creativity, discipline, and continuous learning sharp.
+            </p>
+          </div>
+
+          <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 justify-content-center" data-narrate="hobbies-interests">
+            <div class="col">
+              <div class="card glow-card shadow-sm text-center h-100">
+                <div class="card-body p-4 d-flex flex-column align-items-center justify-content-center gap-2">
+                  <div class="skill-icon mb-1"><i class="bi bi-bicycle"></i></div>
+                  <h4 class="h6 fw-bold mb-0">Cycling</h4>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card glow-card shadow-sm text-center h-100">
+                <div class="card-body p-4 d-flex flex-column align-items-center justify-content-center gap-2">
+                  <div class="skill-icon mb-1"><i class="bi bi-water"></i></div>
+                  <h4 class="h6 fw-bold mb-0">Swimming</h4>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card glow-card shadow-sm text-center h-100">
+                <div class="card-body p-4 d-flex flex-column align-items-center justify-content-center gap-2">
+                  <div class="skill-icon mb-1"><i class="bi bi-camera-video"></i></div>
+                  <h4 class="h6 fw-bold mb-0">Content Creator</h4>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card glow-card shadow-sm text-center h-100">
+                <div class="card-body p-4 d-flex flex-column align-items-center justify-content-center gap-2">
+                  <div class="skill-icon mb-1"><i class="bi bi-film"></i></div>
+                  <h4 class="h6 fw-bold mb-0">Video Editor</h4>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card glow-card shadow-sm text-center h-100">
+                <div class="card-body p-4 d-flex flex-column align-items-center justify-content-center gap-2">
+                  <div class="skill-icon mb-1"><i class="bi bi-lightbulb"></i></div>
+                  <h4 class="h6 fw-bold mb-0">Learning New Tech</h4>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 08: Voice Guide & Let's Connect Section ===================== -->
+    <section id="contact" class="py-5 section-seam">
+      <div class="container py-lg-4">
+        <div class="section-banner mb-5">
+          <div class="row g-3 align-items-end">
+            <div class="col-lg-7">
+              <span class="section-kicker-pill">
+                <span class="section-num">08</span>
+                <i class="bi bi-soundwave"></i> Interactive &amp; Contact
+              </span>
+              <h2 class="section-title mb-2">Voice Guide &amp; <span class="section-title-accent">Let&rsquo;s Connect</span></h2>
+              <p class="section-sub mb-0">
+                Try hands-free voice navigation across the portfolio, or reach out directly for AI/ML, GenAI, LLM, and RAG opportunities.
+              </p>
+            </div>
+            <div class="col-lg-5 text-lg-end">
+              <div class="d-flex flex-wrap justify-content-lg-end align-items-center gap-2">
+                <select id="voiceSelect" class="form-select form-select-sm voice-select" aria-label="Choose natural speaking voice" title="Choose speaking voice">
+                  <option value="">Auto (Natural Male Voice)</option>
+                </select>
+                <button id="guideStartVoiceBtn" type="button" class="btn btn-cyan px-4">
+                  <i class="bi bi-mic me-2"></i>Start Voice Command
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="section-banner-line" aria-hidden="true"></div>
+        </div>
+
+        <!-- Merged Subsection: Voice Guide -->
+        <div id="voice-guide" class="merged-subblock mb-5">
+          <div class="row g-3">
+            <div class="col-md-6 col-lg-4">
+              <button type="button" class="card glow-card w-100 text-start p-3 voice-guide-card voice-chip-action" data-command="explain rag">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="skill-icon mb-0"><i class="bi bi-mic"></i></div>
+                  <div>
+                    <div class="fw-semibold">&ldquo;Explain RAG&rdquo;</div>
+                    <div class="small text-body-secondary">Shows AI Explainer &amp; speaks summary</div>
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+              <button type="button" class="card glow-card w-100 text-start p-3 voice-guide-card voice-chip-action" data-command="show projects">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="skill-icon mb-0"><i class="bi bi-grid-1x2"></i></div>
+                  <div>
+                    <div class="fw-semibold">&ldquo;Show projects&rdquo;</div>
+                    <div class="small text-body-secondary">Scrolls to ML &amp; DL projects</div>
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+              <button type="button" class="card glow-card w-100 text-start p-3 voice-guide-card voice-chip-action" data-command="nvidia experience">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="skill-icon mb-0"><i class="bi bi-briefcase"></i></div>
+                  <div>
+                    <div class="fw-semibold">&ldquo;NVIDIA experience&rdquo;</div>
+                    <div class="small text-body-secondary">Jumps to work history &amp; summarizes</div>
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+              <button type="button" class="card glow-card w-100 text-start p-3 voice-guide-card voice-chip-action" data-command="skills">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="skill-icon mb-0"><i class="bi bi-cpu"></i></div>
+                  <div>
+                    <div class="fw-semibold">&ldquo;Tell me about skills&rdquo;</div>
+                    <div class="small text-body-secondary">Opens technical skills section</div>
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+              <button type="button" class="card glow-card w-100 text-start p-3 voice-guide-card voice-chip-action" data-command="explain llm">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="skill-icon mb-0"><i class="bi bi-stars"></i></div>
+                  <div>
+                    <div class="fw-semibold">&ldquo;Explain LLMs&rdquo;</div>
+                    <div class="small text-body-secondary">Reads out Large Language Models overview</div>
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+              <button type="button" class="card glow-card w-100 text-start p-3 voice-guide-card voice-chip-action" data-command="contact">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="skill-icon mb-0"><i class="bi bi-envelope"></i></div>
+                  <div>
+                    <div class="fw-semibold">&ldquo;Go to contact&rdquo;</div>
+                    <div class="small text-body-secondary">Jumps to contact form &amp; email</div>
+                  </div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Merged Subsection: Let's Connect -->
+        <div id="connect" class="merged-subblock pt-4">
+          <div class="row g-5 align-items-start">
+            <div class="col-lg-5">
+              <div class="merged-subhead mb-4">
+                <span class="merged-eyebrow"><i class="bi bi-chat-dots me-1"></i>Get in Touch</span>
+                <h3 class="h4 fw-bold mb-1">Let&rsquo;s <span class="section-title-accent">Connect</span></h3>
+                <p class="small text-body-secondary mb-2">
+                  Interested in collaborating on AI/ML, Generative AI, LLM, or RAG projects? Reach out directly or send a message.
+                </p>
+                <span class="section-meta-pill"><i class="bi bi-circle-fill text-success me-1" style="font-size:0.5rem;"></i>Open to Opportunities</span>
+              </div>
+
+            <div class="d-flex flex-column gap-3">
+              <div class="card glow-card shadow-sm" data-narrate="contact-email">
+                <div class="card-body p-3 d-flex align-items-center justify-content-between gap-2">
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="contact-icon"><i class="bi bi-envelope"></i></div>
+                    <div>
+                      <div class="small text-body-secondary">Email</div>
+                      <a
+                        href="mailto:surendratamatam02@gmail.com"
+                        class="fw-semibold text-decoration-none link-body-emphasis small"
+                      >
+                        surendratamatam02@gmail.com
+                      </a>
+                    </div>
+                  </div>
+                  <button
+                    id="copyEmailBtn"
+                    type="button"
+                    class="btn btn-sm btn-outline-info"
+                    title="Copy email address"
+                  >
+                    <i class="bi bi-clipboard"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="card glow-card shadow-sm" data-narrate="contact-phone">
+                <div class="card-body p-3 d-flex align-items-center gap-3">
+                  <div class="contact-icon"><i class="bi bi-telephone"></i></div>
+                  <div>
+                    <div class="small text-body-secondary">Mobile</div>
+                    <a
+                      href="tel:+919121415987"
+                      class="fw-semibold text-decoration-none link-body-emphasis small"
+                    >
+                      +91 9121415987
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card glow-card shadow-sm" data-narrate="contact-location">
+                <div class="card-body p-3 d-flex align-items-center gap-3">
+                  <div class="contact-icon"><i class="bi bi-geo-alt"></i></div>
+                  <div>
+                    <div class="small text-body-secondary">Location</div>
+                    <div class="fw-semibold small">Bengaluru, Karnataka, 560037</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Social Profile Links -->
+              <div class="d-flex flex-wrap gap-2 pt-1">
+                <a
+                  href="https://www.linkedin.com/in/surendra-babu-tamatam-042180219/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-sm btn-glass flex-fill py-2"
+                >
+                  <i class="bi bi-linkedin text-cyan me-2"></i>LinkedIn
+                </a>
+                <a
+                  href="https://github.com/surendratamatam"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-sm btn-glass flex-fill py-2"
+                >
+                  <i class="bi bi-github text-cyan me-2"></i>GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="card glow-card shadow-sm">
+              <div class="card-body p-4 p-lg-5">
+                <h3 class="h5 fw-bold mb-4">Send a Message</h3>
+                <form id="contactForm" class="needs-validation" novalidate>
+                  <div class="row g-3">
+                    <div class="col-sm-6">
+                      <label for="senderName" class="form-label">Your Name</label>
+                      <input type="text" class="form-control" id="senderName" name="name" placeholder="Jane Doe" required />
+                      <div class="invalid-feedback">Please enter your name.</div>
+                    </div>
+                    <div class="col-sm-6">
+                      <label for="senderEmail" class="form-label">Your Email</label>
+                      <input type="email" class="form-control" id="senderEmail" name="email" placeholder="jane@example.com" required />
+                      <div class="invalid-feedback">Please enter a valid email address.</div>
+                    </div>
+                    <div class="col-12">
+                      <label for="messageSubject" class="form-label">Subject</label>
+                      <input type="text" class="form-control" id="messageSubject" name="subject" placeholder="Opportunity / Collaboration" required />
+                      <div class="invalid-feedback">Please add a subject.</div>
+                    </div>
+                    <div class="col-12">
+                      <label for="messageBody" class="form-label">Message</label>
+                      <textarea class="form-control" id="messageBody" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+                      <div class="invalid-feedback">Please write a message.</div>
+                    </div>
+                    <!-- Optional spam honeypot for FormSubmit -->
+                    <input type="text" name="_honey" class="d-none" tabindex="-1" autocomplete="off" />
+                    <div class="col-12 d-flex flex-wrap align-items-center gap-3 pt-1">
+                      <button type="submit" id="contactSubmitBtn" class="btn btn-cyan px-4">
+                        <i class="bi bi-send me-2"></i>Send Message
+                      </button>
+                      <span class="small text-body-secondary">
+                        Delivers directly to <strong>surendratamatam02@gmail.com</strong>.
+                      </span>
+                    </div>
+                  </div>
+                </form>
+
+                <div id="formAlert" class="alert alert-info mt-3 d-none mb-0" role="alert"></div>
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== On-Demand Voice Command Drawer (Bottom-Right, Hidden Over Banner) ===================== -->
+  <div id="voiceWidget" class="voice-widget voice-drawer d-none" role="dialog" aria-label="Voice command assistant">
+    <div class="voice-widget-header d-flex align-items-center justify-content-between mb-2">
+      <div class="d-flex align-items-center gap-2">
+        <i class="bi bi-mic-fill text-cyan" id="voiceWidgetIcon"></i>
+        <span class="fw-semibold small" id="voiceWidgetTitle">Voice Assistant</span>
+      </div>
+      <button
+        id="closeVoiceWidget"
+        type="button"
+        class="btn-close btn-close-white voice-close-btn"
+        aria-label="Close voice widget"
+      ></button>
+    </div>
+
+    <button
+      id="voiceListenArea"
+      type="button"
+      class="voice-listen-area w-100 text-center"
+      title="Click to speak a voice command"
+    >
+      <canvas id="waveformCanvas" width="240" height="54" aria-hidden="true"></canvas>
+      <div class="voice-prompt-text mt-2" id="voiceStatusText">
+        &ldquo;How can I help you explore?&rdquo;
+      </div>
+      <div class="voice-prompt-sub mt-1" id="voiceSubText">
+        Click to speak &bull; Try: &ldquo;Explain RAG&rdquo;
+      </div>
+    </button>
+
+    <div class="d-flex flex-wrap gap-1 mt-2 pt-2 border-top border-white border-opacity-10">
+      <button type="button" class="voice-chip" data-command="explain rag">Explain RAG</button>
+      <button type="button" class="voice-chip" data-command="show projects">Projects</button>
+      <button type="button" class="voice-chip" data-command="nvidia experience">NVIDIA</button>
+      <button type="button" class="voice-chip" data-command="education">Education</button>
+      <button type="button" class="voice-chip" data-command="certification">Certification</button>
+    </div>
+  </div>
+
+  <!-- ===================== Compact Now-Explaining Indicator (Bottom-Left) ===================== -->
+  <div id="nowExplainingBar" class="now-explaining-bar d-none" role="status" aria-live="polite">
+    <span class="speaking-dot" aria-hidden="true"></span>
+    <span class="text-truncate small" id="nowExplainingText">Explaining...</span>
+    <button id="stopSpeechBtn" type="button" class="btn btn-sm btn-stop-speech" title="Stop speaking" aria-label="Stop speaking">
+      <i class="bi bi-stop-fill"></i>
+    </button>
+  </div>
+
+  <!-- ===================== Dynamic Floating AI Explainer Tooltip ===================== -->
+  <div id="floatingExplainer" class="ai-explainer-card floating-explainer d-none" role="tooltip">
+    <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+      <div class="ai-explainer-kicker">
+        <i class="bi bi-volume-up me-1"></i> AI EXPLAINER
+      </div>
+      <span class="ai-explainer-term-badge" id="floatingExplainerBadge"></span>
+    </div>
+    <p class="ai-explainer-body mb-1" id="floatingExplainerText"></p>
+    <div class="ai-explainer-play-hint">(Click term to replay voice)</div>
+  </div>
+
+  <!-- ===================== Project Detail Modal ===================== -->
+  <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span id="projectModalCategory" class="badge cyan-subtle-badge mb-2"></span>
+            <h3 class="modal-title h5 fw-bold mb-0" id="projectModalTitle"></h3>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="d-flex flex-wrap gap-2 mb-3" id="projectModalMeta"></div>
+          <p id="projectModalSummary" class="text-body-secondary mb-4"></p>
+          <h4 class="h6 fw-bold mb-2 text-cyan"><i class="bi bi-diagram-2 me-1"></i> System Workflow &amp; Highlights</h4>
+          <ul id="projectModalHighlights" class="text-body-secondary lh-lg small mb-4"></ul>
+          <h4 class="h6 fw-bold mb-2 text-cyan"><i class="bi bi-trophy me-1"></i> Results &amp; Impact</h4>
+          <ul id="projectModalResults" class="text-body-secondary lh-lg small mb-4"></ul>
+          <h4 class="h6 fw-bold mb-2 text-cyan"><i class="bi bi-lightbulb me-1"></i> Future Extensions</h4>
+          <ul id="projectModalExtensions" class="text-body-secondary lh-lg small mb-4"></ul>
+          <h4 class="h6 fw-bold mb-2">Technologies Used</h4>
+          <div id="projectModalTech" class="d-flex flex-wrap gap-2"></div>
+        </div>
+        <div class="modal-footer">
+          <a
+            href="https://github.com/surendratamatam"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline-info btn-sm me-auto"
+          >
+            <i class="bi bi-github me-1"></i> View GitHub Profile
+          </a>
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== Footer ===================== -->
+  <footer class="py-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3 small text-body-secondary">
+      <span>&copy; <span id="currentYear"></span> Tamatam Surendra Babu. All rights reserved.</span>
+      <div class="d-flex align-items-center gap-3">
+        <a
+          href="https://www.linkedin.com/in/surendra-babu-tamatam-042180219/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-body-emphasis text-decoration-none"
+        >
+          <i class="bi bi-linkedin text-cyan me-1"></i>LinkedIn
+        </a>
+        <a
+          href="https://github.com/surendratamatam"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-body-emphasis text-decoration-none"
+        >
+          <i class="bi bi-github text-cyan me-1"></i>GitHub
+        </a>
+        <a href="#home" class="link-body-emphasis text-decoration-none">
+          Back to top <i class="bi bi-arrow-up-short"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== Floating Back-to-Top Button ===================== -->
+  <button id="backToTopBtn" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- 5-Pose Animated Avatar Controller -->
+  <script src="avatar-animator.js"></script>
+
+  <!-- Custom Script -->
+  <script src="script.js"></script>
+</body>
+</html>
